@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Ujian Semester Cinta 📝</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gochi+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #f0e6d2;
+        background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+        font-family: "Patrick Hand", cursive;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* BUKU TULIS STYLE */
+      .notebook-paper {
+        width: 90%;
+        max-width: 420px;
+        min-height: 600px;
+        background-color: #fff;
+        background-image:
+          linear-gradient(#a2a2a2 1px, transparent 1px),
+          linear-gradient(90deg, #ff9999 1px, transparent 1px);
+        background-size:
+          100% 25px,
+          30px 100%;
+        background-position:
+          0 20px,
+          40px 0;
+        padding: 40px 20px 20px 50px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15);
+        position: relative;
+        transform: rotate(-1deg);
+      }
+
+      .tape {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%) rotate(2deg);
+        width: 130px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin: 10px 0 20px 0;
+        color: #2c3e50;
+        font-size: 2rem;
+        text-decoration: underline;
+        text-decoration-color: #e74c3c;
+        font-family: "Gochi Hand", cursive;
+      }
+
+      .score-box {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        border: 3px solid #e74c3c;
+        border-radius: 50%;
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e74c3c;
+        font-weight: bold;
+        font-size: 1.3rem;
+        transform: rotate(15deg) scale(0.9);
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .question-area {
+        margin-top: 10px;
+        min-height: 110px;
+      }
+      .subject-tag {
+        background: #3498db;
+        color: #fff;
+        padding: 2px 12px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        display: inline-block;
+        transform: rotate(-2deg);
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+      }
+      .q-text {
+        font-size: 1.4rem;
+        color: #2c3e50;
+        margin-top: 10px;
+        line-height: 1.3;
+        font-weight: bold;
+      }
+
+      /* BUTTONS */
+      .options {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn-opt {
+        background: #fff;
+        border: 2px solid #7f8c8d;
+        border-radius: 10px; /* Bentuk lebih rapi dikit */
+        padding: 12px 20px;
+        font-family: "Patrick Hand", cursive;
+        font-size: 1.1rem;
+        cursor: pointer;
+        text-align: left;
+        transition: 0.2s;
+        position: relative;
+      }
+      .btn-opt:active {
+        transform: scale(0.96);
+      }
+
+      .btn-opt.correct {
+        border-color: #27ae60;
+        background: #eafaf1;
+        color: #27ae60;
+      }
+      .btn-opt.correct::after {
+        content: "✔";
+        position: absolute;
+        right: 15px;
+        font-weight: bold;
+      }
+
+      .btn-opt.wrong {
+        border-color: #c0392b;
+        background: #fdedec;
+        color: #c0392b;
+        text-decoration: line-through;
+      }
+
+      .feedback {
+        margin-top: 15px;
+        color: #d35400;
+        font-weight: bold;
+        font-size: 1.1rem;
+        min-height: 40px;
+        font-style: italic;
+      }
+
+      /* RAPOR */
+      .report-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        z-index: 20;
+        padding: 30px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background-image: linear-gradient(#eee 1px, transparent 1px);
+        background-size: 100% 30px;
+      }
+      .report-card.show {
+        display: flex;
+        animation: slideDown 0.6s;
+      }
+
+      .stamp {
+        border: 6px double #27ae60;
+        color: #27ae60;
+        padding: 10px 30px;
+        font-size: 1.8rem;
+        font-weight: bold;
+        transform: rotate(-8deg);
+        margin: 20px 0;
+        opacity: 0;
+        animation: stampAnim 0.5s 0.5s forwards;
+        background: rgba(39, 174, 96, 0.1);
+        border-radius: 10px;
+      }
+
+      .btn-wa {
+        margin-top: auto;
+        background: #2980b9;
+        color: white;
+        text-decoration: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        box-shadow: 0 5px 0 #1a5276;
+        font-weight: bold;
+      }
+      .btn-wa:active {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+
+      @keyframes stampAnim {
+        from {
+          opacity: 0;
+          transform: scale(3);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes slideDown {
+        from {
+          transform: translateY(-100%);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notebook-paper">
+      <div class="tape"></div>
+      <div class="score-box"><span id="scoreVal">0</span></div>
+
+      <h1>UJIAN CINTA</h1>
+      <div
+        style="
+          text-align: right;
+          font-size: 0.9rem;
+          margin-top: -10px;
+          color: #7f8c8d;
+        "
+      >
+        Soal <span id="qNum">1</span> / 10
+      </div>
+
+      <div class="question-area">
+        <span class="subject-tag" id="subject">IPA (SD)</span>
+        <div class="q-text" id="question">...</div>
+      </div>
+
+      <div class="options" id="optContainer"></div>
+
+      <div class="feedback" id="feedbackText"></div>
+
+      <div class="report-card" id="reportCard">
+        <h2
+          style="
+            font-family: &quot;Gochi Hand&quot;;
+            font-size: 3rem;
+            margin: 0;
+            color: #2c3e50;
+          "
+        >
+          RAPOR HASIL
+        </h2>
+        <p style="font-size: 1.2rem; margin-top: 20px">
+          Nama: <b>Fani Anggi Lestari</b><br />
+          Kelas: <b>Kesayangan Fahrul</b>
+        </p>
+
+        <div class="stamp" id="finalStamp">LULUS 100%</div>
+
+        <p id="finalMsg" style="font-size: 1.3rem; color: #555">
+          Sempurna! Kamu emang pinter banget ambil hati aku.
+        </p>
+
+        <a href="" id="waLink" class="btn-wa">Kirim Nilai ke Fahrul 💌</a>
+      </div>
+    </div>
+
+    <script>
+      // 10 SOAL (Campuran SD/SMP & Gombal)
+      const questions = [
+        {
+          sub: "IPA (SD)",
+          q: "Matahari terbit dari sebelah mana?",
+          opts: ["Barat", "Timur", "Hatimu"],
+          correct: 1,
+          gombal: "Betul! Kalau cintaku terbit dari mata turun ke hati. ☀️",
+        },
+        {
+          sub: "MATEMATIKA",
+          q: "Segitiga punya berapa sisi?",
+          opts: ["3 Sisi", "4 Sisi", "5 Sisi"],
+          correct: 0,
+          gombal: "Pinter! Tapi kita cuma butuh 2 sisi: Aku & Kamu. 🔺",
+        },
+        {
+          sub: "BAHASA INGGRIS",
+          q: "Apa bahasa Inggrisnya 'Masa Depan'?",
+          opts: ["Yesterday", "Future", "Tonight"],
+          correct: 1,
+          gombal: "Future... And my future is YOU. 💍",
+        },
+        {
+          sub: "IPS (Sejarah)",
+          q: "Tahun berapa Indonesia merdeka?",
+          opts: ["1990", "1945", "2024"],
+          correct: 1,
+          gombal: "Merdeka itu 1945, kalau aku mah terjajah cintamu. 🇮🇩",
+        },
+        {
+          sub: "TEKA-TEKI",
+          q: "Tiang, tiang apa yang enak?",
+          opts: ["Tiang Listrik", "Tiang-tiang mikirin kamu", "Tiang Bendera"],
+          correct: 1,
+          gombal: "Siang malam mikirin kamu terus nih! 🥰",
+        },
+        {
+          sub: "BIOLOGI",
+          q: "Alat pernapasan manusia adalah?",
+          opts: ["Paru-paru", "Insang", "Knalpot"],
+          correct: 0,
+          gombal: "Aku bernapas pake paru-paru, tapi hidupnya butuh kamu. 🫁",
+        },
+        {
+          sub: "FISIKA",
+          q: "Kutub magnet yang sama jika didekatkan akan?",
+          opts: ["Tarik Menarik", "Tolak Menolak", "Peluk-pelukan"],
+          correct: 1,
+          gombal: "Kalau kita mah beda kutub, makanya nempel terus! 🧲",
+        },
+        {
+          sub: "LALU LINTAS",
+          q: "Lampu merah artinya apa?",
+          opts: ["Jalan Terus", "Berhenti", "Ngebut"],
+          correct: 1,
+          gombal: "Berhenti... Berhenti mencari yang lain selain Fani. 🚦",
+        },
+        {
+          sub: "TEKA-TEKI",
+          q: "Apa singkatan dari 'UAS'?",
+          opts: ["Ujian Akhir Semester", "U Are Special", "Uang Aku S habis"],
+          correct: 1,
+          gombal: "Yes, You Are Special buat aku! ✨",
+        },
+        {
+          sub: "PERTANYAAN TERAKHIR",
+          q: "Siapa wanita paling cantik sedunia?",
+          opts: ["Tetangga Sebelah", "Fani Anggi Lestari", "Mimi Peri"],
+          correct: 1,
+          gombal: "Jawaban Mutlak! Gak bisa diganggu gugat. ❤️",
+        },
+      ];
+
+      let currentIdx = 0;
+      let score = 0;
+
+      function loadQuestion() {
+        const data = questions[currentIdx];
+        document.getElementById("qNum").innerText = currentIdx + 1;
+        document.getElementById("subject").innerText = data.sub;
+        document.getElementById("question").innerText = data.q;
+        document.getElementById("feedbackText").innerText = "";
+
+        const container = document.getElementById("optContainer");
+        container.innerHTML = "";
+
+        data.opts.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "btn-opt";
+          btn.innerText = ["A. ", "B. ", "C. "][idx] + opt;
+          btn.onclick = () => checkAnswer(idx, btn);
+          container.appendChild(btn);
+        });
+      }
+
+      function checkAnswer(idx, btn) {
+        const allBtns = document.querySelectorAll(".btn-opt");
+        allBtns.forEach((b) => (b.onclick = null)); // Disable klik
+
+        const data = questions[currentIdx];
+
+        if (idx === data.correct) {
+          btn.classList.add("correct");
+          document.getElementById("feedbackText").innerText = data.gombal;
+          score += 10; // Tambah 10 poin
+          document.getElementById("scoreVal").innerText = score;
+        } else {
+          btn.classList.add("wrong");
+          allBtns[data.correct].classList.add("correct");
+          document.getElementById("feedbackText").innerText =
+            "Salah sayang, jawaban hatinya: " + data.opts[data.correct];
+        }
+
+        // Delay lanjut soal
+        setTimeout(() => {
+          currentIdx++;
+          if (currentIdx < questions.length) {
+            loadQuestion();
+          } else {
+            finishExam();
+          }
+        }, 2500);
+      }
+
+      function finishExam() {
+        const card = document.getElementById("reportCard");
+        card.classList.add("show");
+
+        // Ubah pesan berdasarkan nilai
+        const stamp = document.getElementById("finalStamp");
+        const msg = document.getElementById("finalMsg");
+
+        if (score === 100) {
+          stamp.innerText = "NILAI: 100\nPERFECT!";
+          stamp.style.color = "#27ae60";
+          stamp.style.borderColor = "#27ae60";
+          msg.innerText = "Sempurna! Kamu Profesor Cinta-nya Fahrul!";
+        } else if (score >= 70) {
+          stamp.innerText = `NILAI: ${score}\nLULUS ❤️`;
+          msg.innerText = "Lumayan lah, yang penting lulus di hatiku!";
+        } else {
+          stamp.innerText = `NILAI: ${score}\nREMEDIAL CINTA`;
+          stamp.style.color = "#e74c3c";
+          stamp.style.borderColor = "#e74c3c";
+          msg.innerText = "Yah nilainya kecil.. Sini aku ajarin privat peluk.";
+        }
+
+        // Link WA
+        const waText = `Lapor%20Pak%20Guru!%20Aku%20dapet%20nilai%20${score}%20nih%20di%20Ujian%20Cinta.%20${score === 100 ? "Sempurna%20dong!" : "Jangan%20dihukum%20ya%20hehe."}`;
+        document.getElementById("waLink").href =
+          `https://wa.me/62895622188096?text=${waText}`;
+      }
+
+      // Start
+      loadQuestion();
+    </script>
+  </body>
+</html>
